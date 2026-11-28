@@ -6,6 +6,17 @@
     "following": 132
   },
   "repos": {
+    "FindMalek/dukkani": {
+      "name": "dukkani",
+      "full_name": "FindMalek/dukkani",
+      "html_url": "https://github.com/FindMalek/dukkani",
+      "description": "Create your online shop in minutes — no code, no stress.",
+      "language": "TypeScript",
+      "stargazers_count": 10,
+      "forks_count": 4,
+      "updated_at": "2026-10-31T16:42:32Z",
+      "topics": []
+    },
     "zero-locker": {
       "name": "zero-locker",
       "full_name": "FindMalek/zero-locker",
@@ -15,6 +26,35 @@
       "stargazers_count": 3,
       "forks_count": 0,
       "updated_at": "2026-07-21T01:05:19Z",
+      "topics": []
+    },
+    "lodesong": {
+      "name": "lodesong",
+      "full_name": "FindMalek/lodesong",
+      "html_url": "https://github.com/FindMalek/lodesong",
+      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-25T09:56:52Z",
+      "topics": [
+        "bun",
+        "music-player",
+        "navidrome",
+        "react",
+        "self-hosted",
+        "subsonic"
+      ]
+    },
+    "muslim-fasting": {
+      "name": "muslim-fasting",
+      "full_name": "FindMalek/muslim-fasting",
+      "html_url": "https://github.com/FindMalek/muslim-fasting",
+      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 1,
+      "updated_at": "2026-02-28T13:35:20Z",
       "topics": []
     },
     "lyterion": {
@@ -28,15 +68,38 @@
       "updated_at": "2026-11-04T06:51:11Z",
       "topics": []
     },
-    "FindMalek/dukkani": {
-      "name": "dukkani",
-      "full_name": "FindMalek/dukkani",
-      "html_url": "https://github.com/FindMalek/dukkani",
-      "description": "Create your online shop in minutes — no code, no stress.",
-      "language": "TypeScript",
-      "stargazers_count": 10,
-      "forks_count": 4,
-      "updated_at": "2026-10-31T16:42:32Z",
+    "Syncify": {
+      "name": "Syncify",
+      "full_name": "FindMalek/Syncify",
+      "html_url": "https://github.com/FindMalek/Syncify",
+      "description": "Syncify is an open-source application, that lets you download Tracks, Albums, Playlist from Spotify.",
+      "language": "Python",
+      "stargazers_count": 30,
+      "forks_count": 2,
+      "updated_at": "2026-10-25T18:16:46Z",
+      "topics": [
+        "album-art",
+        "downloader",
+        "flac",
+        "metadata",
+        "mp3",
+        "music",
+        "playlist",
+        "python",
+        "savify",
+        "spotify",
+        "track"
+      ]
+    },
+    "sonaraem": {
+      "name": "sonaraem",
+      "full_name": "FindMalek/sonaraem",
+      "html_url": "https://github.com/FindMalek/sonaraem",
+      "description": "A personal music intelligence system that continuously classifies, clusters, and optimizes your Spotify library.",
+      "language": "MDX",
+      "stargazers_count": 3,
+      "forks_count": 8,
+      "updated_at": "2026-11-25T09:29:53Z",
       "topics": []
     },
     "FindMalek/guesswork": {
@@ -67,69 +130,6 @@
       "forks_count": 0,
       "updated_at": "2026-11-09T09:32:20Z",
       "topics": []
-    },
-    "Syncify": {
-      "name": "Syncify",
-      "full_name": "FindMalek/Syncify",
-      "html_url": "https://github.com/FindMalek/Syncify",
-      "description": "Syncify is an open-source application, that lets you download Tracks, Albums, Playlist from Spotify.",
-      "language": "Python",
-      "stargazers_count": 30,
-      "forks_count": 2,
-      "updated_at": "2026-10-25T18:16:46Z",
-      "topics": [
-        "album-art",
-        "downloader",
-        "flac",
-        "metadata",
-        "mp3",
-        "music",
-        "playlist",
-        "python",
-        "savify",
-        "spotify",
-        "track"
-      ]
-    },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
-      "topics": []
-    },
-    "lodesong": {
-      "name": "lodesong",
-      "full_name": "FindMalek/lodesong",
-      "html_url": "https://github.com/FindMalek/lodesong",
-      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
-      "language": "TypeScript",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-11-25T09:56:52Z",
-      "topics": [
-        "bun",
-        "music-player",
-        "navidrome",
-        "react",
-        "self-hosted",
-        "subsonic"
-      ]
-    },
-    "sonaraem": {
-      "name": "sonaraem",
-      "full_name": "FindMalek/sonaraem",
-      "html_url": "https://github.com/FindMalek/sonaraem",
-      "description": "A personal music intelligence system that continuously classifies, clusters, and optimizes your Spotify library.",
-      "language": "MDX",
-      "stargazers_count": 3,
-      "forks_count": 8,
-      "updated_at": "2026-11-25T09:29:53Z",
-      "topics": []
     }
   },
   "rank": {
@@ -139,19 +139,19 @@
     "total": 213
   },
   "streak": {
-    "total": 7397,
+    "total": 7450,
     "current": {
-      "length": 90,
+      "length": 91,
       "start": "2026-08-30",
-      "end": "2026-11-27"
+      "end": "2026-11-28"
     },
     "longest": {
-      "length": 90,
+      "length": 91,
       "start": "2026-08-30",
-      "end": "2026-11-27"
+      "end": "2026-11-28"
     },
     "from": "2025-11-23",
-    "to": "2026-11-27",
+    "to": "2026-11-28",
     "levels": [
       1,
       1,
@@ -522,14 +522,15 @@
       3,
       1,
       4,
+      1,
       1
     ]
   },
   "stats": {
     "stars": 79,
-    "commits": 4257,
-    "pulls": 1707,
-    "issues": 2201,
+    "commits": 4280,
+    "pulls": 1725,
+    "issues": 2208,
     "languages": [
       {
         "name": "TypeScript",
