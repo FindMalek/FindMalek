@@ -548,7 +548,7 @@ function linkSvg(label, width = W / 4) {
 function readme(featured, more, links) {
   const reposAlt = `Selected repositories by ${github.username}: ${more.map((repo) => `${repo.name} (${repo.language || 'mixed'}, ${repo.stargazers_count} stars) ${repo.description || ''}`.trim()).join('; ')}`;
   const headerAlt = `${profile.name}, ${profile.role}. ${data.user.public_repos} repositories, ${data.user.followers} followers${data.rank ? `, #${data.rank.countryRank} open source contributor in ${data.rank.countryName}` : ''}`;
-  const extras = [data.streak && 'streak', data.stats && 'stats'].filter(Boolean)
+  const extras = (layout.showStats ? [data.streak && 'streak', data.stats && 'stats'] : []).filter(Boolean)
     .map((name) => `<a href="https://github.com/${github.username}"><img src="./profile/generated/${name}.svg?v=${assetVersion}" width="100%" alt="${esc(name === 'streak' ? `Contribution streak: ${data.streak.total} contributions in the past year, current streak ${data.streak.current.length} days, longest ${data.streak.longest.length} days` : `Stats: ${data.stats.stars} stars, ${data.stats.commits} commits, ${data.stats.pulls} pull requests, ${data.stats.issues} issues`)}"></a>\n\n`).join('');
   const cardWidth = layout.projectColumns === 2 ? '50%' : '100%';
   const separator = layout.projectColumns === 2 ? '' : '\n';
