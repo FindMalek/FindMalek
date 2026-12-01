@@ -1,11 +1,22 @@
 {
   "user": {
     "login": "FindMalek",
-    "public_repos": 68,
-    "followers": 99,
+    "public_repos": 66,
+    "followers": 100,
     "following": 132
   },
   "repos": {
+    "lyterion": {
+      "name": "lyterion",
+      "full_name": "FindMalek/lyterion",
+      "html_url": "https://github.com/FindMalek/lyterion",
+      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-04T06:51:11Z",
+      "topics": []
+    },
     "FindMalek/dukkani": {
       "name": "dukkani",
       "full_name": "FindMalek/dukkani",
@@ -17,16 +28,93 @@
       "updated_at": "2026-10-31T16:42:32Z",
       "topics": []
     },
-    "lyterion": {
-      "name": "lyterion",
-      "full_name": "FindMalek/lyterion",
-      "html_url": "https://github.com/FindMalek/lyterion",
-      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
+    "FindMalek/guesswork": {
+      "name": "guesswork",
+      "full_name": "FindMalek/guesswork",
+      "html_url": "https://github.com/FindMalek/guesswork",
+      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
+      "language": "TypeScript",
+      "stargazers_count": 4,
+      "forks_count": 1,
+      "updated_at": "2026-11-25T09:51:05Z",
+      "topics": [
+        "ai",
+        "autocomplete",
+        "cli",
+        "terminal",
+        "typescript",
+        "zsh"
+      ]
+    },
+    "ceraghit": {
+      "name": "ceraghit",
+      "full_name": "FindMalek/ceraghit",
+      "html_url": "https://github.com/FindMalek/ceraghit",
+      "description": "Online shop for Ceraghit Creation, the ceramics studio of Sabri Ghit: storefront (fr, en, ar), phone-first owner dashboard and api.",
       "language": "TypeScript",
       "stargazers_count": 0,
       "forks_count": 0,
-      "updated_at": "2026-11-04T06:51:11Z",
+      "updated_at": "2026-11-06T09:30:12Z",
+      "topics": [
+        "ceramics",
+        "drizzle",
+        "ecommerce",
+        "nextjs",
+        "orpc",
+        "tunisia",
+        "turborepo"
+      ]
+    },
+    "zero-locker": {
+      "name": "zero-locker",
+      "full_name": "FindMalek/zero-locker",
+      "html_url": "https://github.com/FindMalek/zero-locker",
+      "description": "Secure password management made simple.",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "updated_at": "2026-07-21T01:05:19Z",
       "topics": []
+    },
+    "website": {
+      "name": "website",
+      "full_name": "FindMalek/website",
+      "html_url": "https://github.com/FindMalek/website",
+      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
+      "language": "TypeScript",
+      "stargazers_count": 5,
+      "forks_count": 0,
+      "updated_at": "2026-11-09T09:32:20Z",
+      "topics": []
+    },
+    "ritorno": {
+      "name": "ritorno",
+      "full_name": "FindMalek/ritorno",
+      "html_url": "https://github.com/FindMalek/ritorno",
+      "description": "Loyalty and guest relationships for hotels in Tunisia",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-26T22:11:44Z",
+      "topics": []
+    },
+    "lodesong": {
+      "name": "lodesong",
+      "full_name": "FindMalek/lodesong",
+      "html_url": "https://github.com/FindMalek/lodesong",
+      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-25T09:56:52Z",
+      "topics": [
+        "bun",
+        "music-player",
+        "navidrome",
+        "react",
+        "self-hosted",
+        "subsonic"
+      ]
     },
     "Syncify": {
       "name": "Syncify",
@@ -50,108 +138,23 @@
         "spotify",
         "track"
       ]
-    },
-    "website": {
-      "name": "website",
-      "full_name": "FindMalek/website",
-      "html_url": "https://github.com/FindMalek/website",
-      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
-      "language": "TypeScript",
-      "stargazers_count": 5,
-      "forks_count": 0,
-      "updated_at": "2026-11-09T09:32:20Z",
-      "topics": []
-    },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
-      "topics": []
-    },
-    "zero-locker": {
-      "name": "zero-locker",
-      "full_name": "FindMalek/zero-locker",
-      "html_url": "https://github.com/FindMalek/zero-locker",
-      "description": "Secure password management made simple.",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 0,
-      "updated_at": "2026-07-21T01:05:19Z",
-      "topics": []
-    },
-    "lodesong": {
-      "name": "lodesong",
-      "full_name": "FindMalek/lodesong",
-      "html_url": "https://github.com/FindMalek/lodesong",
-      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
-      "language": "TypeScript",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-11-25T09:56:52Z",
-      "topics": [
-        "bun",
-        "music-player",
-        "navidrome",
-        "react",
-        "self-hosted",
-        "subsonic"
-      ]
-    },
-    "sonaraem": {
-      "name": "sonaraem",
-      "full_name": "FindMalek/sonaraem",
-      "html_url": "https://github.com/FindMalek/sonaraem",
-      "description": "A personal music intelligence system that continuously classifies, clusters, and optimizes your Spotify library.",
-      "language": "MDX",
-      "stargazers_count": 3,
-      "forks_count": 8,
-      "updated_at": "2026-11-25T09:29:53Z",
-      "topics": []
-    },
-    "FindMalek/guesswork": {
-      "name": "guesswork",
-      "full_name": "FindMalek/guesswork",
-      "html_url": "https://github.com/FindMalek/guesswork",
-      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
-      "language": "TypeScript",
-      "stargazers_count": 4,
-      "forks_count": 1,
-      "updated_at": "2026-11-25T09:51:05Z",
-      "topics": [
-        "ai",
-        "autocomplete",
-        "cli",
-        "terminal",
-        "typescript",
-        "zsh"
-      ]
     }
   },
-  "rank": {
-    "countryRank": 1,
-    "worldRank": 601,
-    "countryName": "Tunisia",
-    "total": 213
-  },
+  "rank": null,
   "streak": {
-    "total": 7437,
+    "total": 7463,
     "current": {
-      "length": 93,
+      "length": 94,
       "start": "2026-08-30",
-      "end": "2026-11-30"
+      "end": "2026-12-01"
     },
     "longest": {
-      "length": 93,
+      "length": 94,
       "start": "2026-08-30",
-      "end": "2026-11-30"
+      "end": "2026-12-01"
     },
     "from": "2025-11-30",
-    "to": "2026-11-30",
+    "to": "2026-12-01",
     "levels": [
       1,
       1,
@@ -518,34 +521,35 @@
       1,
       1,
       1,
+      1,
       1
     ]
   },
   "stats": {
-    "stars": 80,
-    "commits": 4284,
-    "pulls": 1727,
-    "issues": 2218,
+    "stars": 79,
+    "commits": 5849,
+    "pulls": 2316,
+    "issues": 2402,
     "languages": [
       {
         "name": "TypeScript",
-        "share": 0.8372093023255814
+        "share": 0.8536585365853658
       },
       {
         "name": "Python",
-        "share": 0.09302325581395349
+        "share": 0.07317073170731707
       },
       {
         "name": "Rust",
-        "share": 0.023255813953488372
+        "share": 0.024390243902439025
       },
       {
         "name": "JavaScript",
-        "share": 0.023255813953488372
+        "share": 0.024390243902439025
       },
       {
         "name": "MDX",
-        "share": 0.023255813953488372
+        "share": 0.024390243902439025
       }
     ]
   }
