@@ -11,7 +11,20 @@
         "username": { "type": "string", "minLength": 1 },
         "exclude": { "type": "array", "items": { "type": "string" } },
         "featured": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 8 },
-        "list": { "type": "integer", "minimum": 0, "maximum": 20 }
+        "list": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "caseStudies": {
+          "type": "object",
+          "description": "Lowercase repo name to the case study its featured card links to, with the site's line for it",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "url": { "type": "string", "format": "uri" },
+              "meta": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        }
       }
     },
     "blog": {
@@ -24,7 +37,7 @@
     },
     "profile": {
       "type": "object",
-      "required": ["name", "handle", "role", "intro", "status", "focus", "state", "links"],
+      "required": ["name", "handle", "role", "intro", "status", "focus", "state", "site", "links"],
       "properties": {
         "name": { "type": "string" },
         "handle": { "type": "string" },
@@ -33,6 +46,9 @@
         "status": { "type": "string" },
         "focus": { "type": "string" },
         "state": { "type": "string" },
+        "site": { "type": "string", "format": "uri" },
+        "location": { "type": "string" },
+        "coordinates": { "type": "string" },
         "links": {
           "type": "array",
           "minItems": 1,
@@ -47,35 +63,22 @@
     },
     "theme": {
       "type": "object",
-      "required": ["page", "panel", "well", "text1", "text2", "text3", "line", "lineFaint", "accent", "selected", "ok", "warn", "fail", "languageFallback", "ditherPalette"],
-      "properties": {
-        "ditherPalette": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 8,
-          "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
-        }
-      },
+      "required": ["page", "panel", "well", "text1", "text2", "text3", "line", "lineFaint", "accent", "selected", "ok", "warn", "fail", "languageFallback"],
       "additionalProperties": { "type": "string" }
     },
     "motion": {
       "type": "object",
-      "required": ["enabled", "speed", "sceneDuration", "sceneFps", "pendingDuration"],
+      "required": ["enabled", "speed", "pendingDuration"],
       "properties": {
         "enabled": { "type": "boolean" },
         "speed": { "type": "number", "exclusiveMinimum": 0 },
-        "sceneDuration": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
-        "sceneFps": { "type": "integer", "minimum": 1, "maximum": 60 },
         "pendingDuration": { "type": "number", "exclusiveMinimum": 0 }
       }
     },
     "effects": {
       "type": "object",
-      "required": ["dither", "ditherScale", "animatedScene", "pendingMark"],
+      "required": ["pendingMark"],
       "properties": {
-        "dither": { "type": "boolean" },
-        "ditherScale": { "type": "integer", "minimum": 2, "maximum": 8 },
-        "animatedScene": { "type": "boolean" },
         "pendingMark": { "type": "boolean" }
       }
     },

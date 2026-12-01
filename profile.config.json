@@ -6,34 +6,58 @@
       "FindMalek"
     ],
     "featured": [
-      "dukkani",
-      "guesswork",
-      "sonaraem",
-      "lodesong"
+      "ceraghit",
+      "lodesong",
+      "ritorno",
+      "guesswork"
     ],
-    "list": 3
+    "list": 3,
+    "caseStudies": {
+      "ceraghit": {
+        "url": "https://www.malekgarahellal.com/projects/ceraghit",
+        "meta": "Freelance · Web, dashboard, API",
+        "description": "A storefront in French, English and Arabic, an owner dashboard made for a phone, and a preview environment for every pull request."
+      },
+      "lodesong": {
+        "url": "https://www.malekgarahellal.com/projects/lodesong",
+        "meta": "Personal · Web, iOS, desktop",
+        "description": "Streams my library from my home lab: gapless playback, offline albums, typo-tolerant search and a shortcut for everything."
+      },
+      "ritorno": {
+        "url": "https://www.malekgarahellal.com/projects/ritorno",
+        "meta": "Personal · Web, WhatsApp",
+        "description": "A guest scans a code, says yes to WhatsApp or email, and the hotel hears about a bad stay the same day."
+      },
+      "guesswork": {
+        "url": "https://www.malekgarahellal.com/projects/guesswork",
+        "meta": "Open source · zsh plugin",
+        "description": "Type gst, get git status. Ranks your shell history by intent instead of by prefix, across four model providers."
+      }
+    }
   },
   "blog": {
-    "url": "https://www.findmalek.com/blog",
-    "limit": 5,
-    "link": "https://www.findmalek.com/blogs"
+    "url": "https://www.malekgarahellal.com/blog",
+    "limit": 5
   },
   "profile": {
-    "name": "malek",
+    "name": "Malek Gara-Hellal",
     "handle": "@FindMalek",
-    "role": "ai + backend engineer",
-    "intro": "Building AI, backend, web and open source tools.",
-    "status": "guesswork, dukkani, sonaraem",
-    "focus": "AI/backend",
+    "role": "senior full-stack engineer",
+    "intro": "Building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno.",
+    "status": "ceraghit, lodesong, guesswork",
+    "focus": "AI products",
     "state": "active",
+    "location": "Monastir, TN",
+    "coordinates": "35.76° N 10.81° E",
+    "site": "https://www.malekgarahellal.com",
     "links": [
       {
         "label": "portfolio",
         "url": "https://www.malekgarahellal.com"
       },
       {
-        "label": "blog",
-        "url": "https://www.findmalek.com/blog"
+        "label": "work",
+        "url": "https://www.malekgarahellal.com/#work"
       },
       {
         "label": "linkedin",
@@ -47,43 +71,31 @@
   },
   "theme": {
     "page": "#0a0a0a",
-    "panel": "#111111",
+    "panel": "#121212",
     "well": "#0e0e0e",
-    "text1": "#f2f0ea",
-    "text2": "#bdbab3",
-    "text3": "#76746f",
-    "line": "#2a2a28",
-    "lineFaint": "#1c1c1b",
-    "accent": "#f2f0ea",
-    "selected": "#1c1c1b",
-    "ok": "#bdbab3",
-    "warn": "#a8a6a0",
-    "fail": "#e0ded8",
-    "languageFallback": "#76746f",
-    "ditherPalette": [
-      "#0a0a0a",
-      "#2e2e2c",
-      "#6b6a66",
-      "#a8a6a0",
-      "#f2f0ea"
-    ]
+    "text1": "#e8e8e8",
+    "text2": "#a8a8a8",
+    "text3": "#868686",
+    "line": "#222222",
+    "lineFaint": "#171717",
+    "accent": "#5ba0fa",
+    "selected": "#171717",
+    "ok": "#a8a8a8",
+    "warn": "#989898",
+    "fail": "#e8e8e8",
+    "languageFallback": "#868686"
   },
   "motion": {
     "enabled": true,
     "speed": 1,
-    "sceneDuration": 8,
-    "sceneFps": 12,
     "pendingDuration": 0.8
   },
   "effects": {
-    "dither": true,
-    "ditherScale": 4,
-    "animatedScene": true,
     "pendingMark": true
   },
   "layout": {
     "width": 880,
-    "showStats": true,
+    "showStats": false,
     "showUpdatedAt": true
   },
   "rank": {

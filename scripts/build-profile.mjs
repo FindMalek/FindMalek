@@ -3,16 +3,21 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { deflateSync } from 'node:zlib';
 
 const GENERATOR_FILE = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(GENERATOR_FILE), '..');
 const OUT = path.join(ROOT, 'profile', 'generated');
 const CACHE = path.join(ROOT, 'profile', 'github-cache.json');
 const config = JSON.parse(await readFile(path.join(ROOT, 'profile.config.json'), 'utf8'));
-const monoFont = (await readFile(path.join(ROOT, 'fonts', 'CommitMono-Regular.woff2'))).toString('base64');
-const fontLicense = (await readFile(path.join(ROOT, 'fonts', 'CommitMono-LICENSE'), 'utf8')).replaceAll('*/', '* /').trim();
-const avatar = (await readFile(path.join(ROOT, 'profile', 'avatar.png'))).toString('base64');
+// The site's type: Geist for names and prose, Geist Mono for labels and
+// numbers. Each SVG embeds only the faces it uses.
+const fontData = (file) => readFile(path.join(ROOT, 'fonts', file)).then((bytes) => bytes.toString('base64'));
+const FONTS = {
+  mono: { family: 'Geist Mono', weight: '400', data: await fontData('GeistMono-latin.woff2') },
+  sans: { family: 'Geist', weight: '100 900', data: await fontData('Geist-latin.woff2') },
+};
+// The same photo as the site's public/author.jpg.
+const avatar = (await readFile(path.join(ROOT, 'profile', 'avatar.jpg'))).toString('base64');
 const { github, blog, profile, theme: c, motion, effects, layout } = config;
 const W = layout.width;
 const speed = Math.max(0.05, motion.speed || 1);
@@ -23,9 +28,7 @@ const esc = (value = '') => String(value)
   .replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const clamp = (value = '', max) => String(value).length > max ? `${String(value).slice(0, max - 1)}…` : String(value);
 const compact = (n = 0) => n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
-const date = (value) => new Intl.DateTimeFormat('en', { month: 'short', day: '2-digit', timeZone: 'UTC' }).format(new Date(value));
 const dateLong = (value) => new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
-const monthYear = (value) => new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
 const mix = (a, b, t) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('')}`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const decodeHtml = (value) => value
@@ -49,7 +52,9 @@ function wrap(text, max = 42, lines = 2) {
     } else line = `${line} ${word}`.trim();
   }
   if (out.length < lines && line) out.push(line);
-  if (out.join(' ').length < source.length && out.length) out[out.length - 1] = clamp(out[out.length - 1], max - 1) + '…';
+  const last = out.length - 1;
+  if (last >= 0 && out[last].length > max) out[last] = `${out[last].slice(0, max - 1).replace(/[\s,.;:]+\S*$/, '')}…`;
+  else if (last >= 0 && out.join(' ').length < source.length) out[last] = `${clamp(out[last], max - 1)}…`;
   return out.slice(0, lines);
 }
 
@@ -61,22 +66,6 @@ async function githubJson(endpoint) {
   const response = await fetch(`https://api.github.com${endpoint}`, { headers });
   if (!response.ok) throw Object.assign(new Error(`GitHub API ${response.status}: ${endpoint}`), { status: response.status });
   return response.json();
-}
-
-async function githubStats(endpoint) {
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': UA };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  for (let attempt = 0; attempt < 6; attempt++) {
-    const response = await fetch(`https://api.github.com${endpoint}`, { headers });
-    if (response.status === 202) {
-      await sleep(2500);
-      continue;
-    }
-    if (!response.ok) throw Object.assign(new Error(`GitHub API ${response.status}: ${endpoint}`), { status: response.status });
-    const text = await response.text();
-    return text ? JSON.parse(text) : null;
-  }
-  throw new Error(`GitHub is still computing ${endpoint}`);
 }
 
 const prevCache = await readFile(CACHE, 'utf8').then(JSON.parse).catch(() => ({}));
@@ -141,37 +130,6 @@ async function fetchStreak() {
     longest,
     from: days[0].day,
     to: days.at(-1).day,
-  };
-}
-
-async function fetchHistory(createdAt) {
-  const byDay = new Map();
-  for (let year = new Date(createdAt).getUTCFullYear(); year <= new Date().getUTCFullYear(); year++) {
-    for (const entry of await fetchCalendar(`${year}-01-01`, `${year}-12-31`)) byDay.set(entry.day, entry.count);
-  }
-  const days = [...byDay].sort((a, b) => a[0].localeCompare(b[0]));
-  const start = days.findIndex(([, count]) => count > 0);
-  if (start < 0) throw new Error('no contributions found');
-  const used = days.slice(start);
-  const weeks = [];
-  for (let index = 0; index < used.length; index += 7) weeks.push(used.slice(index, index + 7).reduce((sum, [, count]) => sum + count, 0));
-  const [lastDay, lastCount] = used.at(-1);
-  return { from: used[0][0], to: lastDay, total: used.reduce((sum, [, count]) => sum + count, 0), weeks, lastDay, lastCount };
-}
-
-async function fetchActivity(fullName) {
-  const contributors = await githubStats(`/repos/${fullName}/stats/contributors`);
-  const byWeek = new Map();
-  for (const contributor of contributors || []) for (const week of contributor.weeks) byWeek.set(week.w, (byWeek.get(week.w) || 0) + week.c);
-  const sorted = [...byWeek].sort((a, b) => a[0] - b[0]);
-  const first = sorted.findIndex(([, count]) => count > 0);
-  if (first < 0) return null;
-  const weeks = sorted.slice(first).map(([, count]) => count);
-  return {
-    from: new Date(sorted[first][0] * 1000).toISOString().slice(0, 10),
-    weeks,
-    total: weeks.reduce((sum, count) => sum + count, 0),
-    peak: Math.max(...weeks),
   };
 }
 
@@ -247,16 +205,12 @@ async function loadGithubData() {
     const rest = visible.filter((repo) => !featured.includes(repo)).sort(byPushed).slice(0, github.list);
     const repos = [...featured, ...rest].map(slim);
     if (!repos.length) throw new Error('no repositories found');
-    const activity = {};
-    await Promise.all(repos.slice(0, github.featured.length).map(async (repo) => {
-      activity[repo.full_name] = await safely(`commit activity for ${repo.name}`, () => fetchActivity(repo.full_name), prevCache.activity?.[repo.full_name]);
-    }));
     const rank = config.rank?.enabled ? await safely('gitista rank', fetchRank, prevCache.rank) : null;
-    const streak = await safely('contribution streak', fetchStreak, prevCache.streak);
-    const history = await safely('contribution history', () => fetchHistory(user.created_at), prevCache.history);
-    const stats = await safely('profile stats', () => fetchStats(own), prevCache.stats);
+    // Contribution counts only load when the stats card is switched on.
+    const streak = layout.showStats ? await safely('contribution streak', fetchStreak, prevCache.streak) : null;
+    const stats = layout.showStats ? await safely('profile stats', () => fetchStats(own), prevCache.stats) : null;
     const posts = await safely('blog posts', fetchBlog, prevCache.posts);
-    const result = { user, repos, activity, rank, streak, history, stats, posts };
+    const result = { user, repos, rank, streak, stats, posts };
     await mkdir(path.dirname(CACHE), { recursive: true });
     await writeFile(CACHE, `${JSON.stringify(result, null, 2)}\n`);
     return result;
@@ -266,7 +220,13 @@ async function loadGithubData() {
     const excluded = new Set((github.exclude ?? []).map((name) => name.toLowerCase()));
     const cached = prevCache.repos.filter((repo) => !excluded.has(repo.name.toLowerCase()));
     const pinned = github.featured.map((name) => cached.find((repo) => repo.name.toLowerCase() === name.toLowerCase())).filter(Boolean);
-    return { ...prevCache, repos: [...pinned, ...cached.filter((repo) => !pinned.includes(repo)).sort(byPushed)] };
+    return {
+      ...prevCache,
+      rank: config.rank?.enabled ? prevCache.rank : null,
+      streak: layout.showStats ? prevCache.streak : null,
+      stats: layout.showStats ? prevCache.stats : null,
+      repos: [...pinned, ...cached.filter((repo) => !pinned.includes(repo)).sort(byPushed)],
+    };
   }
 }
 
@@ -274,22 +234,22 @@ const data = await loadGithubData();
 const generatorSource = await readFile(GENERATOR_FILE, 'utf8');
 let assetVersion = '';
 
-function style() {
+function style(body) {
+  const used = [FONTS.mono, /class="[^"]*\bsans\b/.test(body) && FONTS.sans].filter(Boolean);
   return `<style>
-    /* CommitMono font license
-${fontLicense}
-*/
-    @font-face{font-family:Commit;src:url(data:font/woff2;base64,${monoFont}) format('woff2');font-weight:400}
-    text{font-family:Commit,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:400}image{image-rendering:pixelated}
-    .sans{font-family:Inter,"Segoe UI",Arial,sans-serif}.t1{fill:${c.text1}}.t2{fill:${c.text2}}.t3{fill:${c.text3}}.accent{fill:${c.accent}}.ok{fill:${c.ok}}
-    .body{font-size:14px}.code{font-size:13px}.code-sm{font-size:12px}.label{font-size:12px;letter-spacing:.06em;text-transform:uppercase}.micro{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-    .title{font-size:24px;letter-spacing:-.025em}.display{font-size:56px;letter-spacing:-.04em}.cap{paint-order:stroke;stroke:${c.page};stroke-width:3px;stroke-linejoin:round}
+    /* Geist and Geist Mono: SIL Open Font License 1.1, see fonts/ */
+    ${used.map((font) => `@font-face{font-family:'${font.family}';src:url(data:font/woff2;base64,${font.data}) format('woff2');font-weight:${font.weight}}`).join('\n    ')}
+    text{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:400}image{image-rendering:pixelated}
+    .sans{font-family:Geist,Inter,"Segoe UI",Arial,sans-serif}
+    .t1{fill:${c.text1}}.t2{fill:${c.text2}}.t3{fill:${c.text3}}.accent{fill:${c.accent}}.ok{fill:${c.ok}}
+    .body{font-size:14px}.code{font-size:13px}.code-sm{font-size:12px}.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase}.micro{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+    .title{font-size:24px;letter-spacing:-.025em}.display{font-size:34px;font-weight:600;letter-spacing:-.035em}.cap{paint-order:stroke;stroke:${c.page};stroke-width:3px;stroke-linejoin:round}
     @media(prefers-reduced-motion:reduce){.motion{display:none!important}.reduced{display:block!important}}
   </style>`;
 }
 
 function shell(width, height, title, body) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title"><title id="title">${esc(title)}</title>${style()}<rect width="${width}" height="${height}" fill="${c.page}"/>${body}<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" fill="none" stroke="${c.line}"/></svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title"><title id="title">${esc(title)}</title>${style(body)}<rect width="${width}" height="${height}" fill="${c.page}"/>${body}<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" fill="none" stroke="${c.line}"/></svg>\n`;
 }
 
 function pendingMark(x, y) {
@@ -308,247 +268,18 @@ function panelHead(width, name, meta = '', status = '') {
   return `<rect width="${width}" height="38" fill="${c.panel}"/><line x1="0" x2="${width}" y1="37.5" y2="37.5" stroke="${c.line}"/><text x="12" y="24" class="code t1">${esc(safeName)}</text>${statusMarkup}<text x="${width - 12}" y="24" text-anchor="end" class="code-sm t3">${esc(clamp(meta, Math.floor(width / 15)))}</text>`;
 }
 
-const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
-  let value = n;
-  for (let bit = 0; bit < 8; bit++) value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
-  return value >>> 0;
-});
-function crc32(buffer) {
-  let crc = 0xffffffff;
-  for (const byte of buffer) crc = CRC_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
-  return (crc ^ 0xffffffff) >>> 0;
-}
-function pngChunk(type, data = Buffer.alloc(0)) {
-  const name = Buffer.from(type);
-  const length = Buffer.alloc(4);
-  length.writeUInt32BE(data.length);
-  const checksum = Buffer.alloc(4);
-  checksum.writeUInt32BE(crc32(Buffer.concat([name, data])));
-  return Buffer.concat([length, name, data, checksum]);
-}
-function paletteHeader(width, height) {
-  const header = Buffer.alloc(13);
-  header.writeUInt32BE(width, 0);
-  header.writeUInt32BE(height, 4);
-  header[8] = 8;
-  header[9] = 3;
-  return header;
-}
-function paletteBytes(palette) {
-  return Buffer.from(palette.flatMap((hex) => [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16))));
-}
-function indexedRows(index, width, height) {
-  const rows = Buffer.alloc((width + 1) * height);
-  for (let y = 0; y < height; y++) {
-    rows[y * (width + 1)] = 0;
-    Buffer.from(index.buffer, index.byteOffset + y * width, width).copy(rows, y * (width + 1) + 1);
-  }
-  return rows;
-}
-function palettePng(index, width, height, palette) {
-  return Buffer.concat([
-    Buffer.from([137,80,78,71,13,10,26,10]),
-    pngChunk('IHDR', paletteHeader(width, height)),
-    pngChunk('PLTE', paletteBytes(palette)),
-    pngChunk('IDAT', deflateSync(indexedRows(index, width, height), { level: 9 })),
-    pngChunk('IEND'),
-  ]).toString('base64');
-}
-function animatedPalettePng(frames, order, width, height, palette, fps) {
-  const animation = Buffer.alloc(8);
-  animation.writeUInt32BE(order.length, 0);
-  animation.writeUInt32BE(0, 4);
-  const chunks = [
-    Buffer.from([137,80,78,71,13,10,26,10]),
-    pngChunk('IHDR', paletteHeader(width, height)),
-    pngChunk('PLTE', paletteBytes(palette)),
-    pngChunk('acTL', animation),
-  ];
-  let sequence = 0;
-  const delayNumerator = 1000;
-  const delayDenominator = Math.min(65535, Math.max(1, Math.round(fps * 1000)));
-  order.forEach((frameIndex, index) => {
-    const control = Buffer.alloc(26);
-    control.writeUInt32BE(sequence++, 0);
-    control.writeUInt32BE(width, 4);
-    control.writeUInt32BE(height, 8);
-    control.writeUInt32BE(0, 12);
-    control.writeUInt32BE(0, 16);
-    control.writeUInt16BE(delayNumerator, 20);
-    control.writeUInt16BE(delayDenominator, 22);
-    control[24] = 0;
-    control[25] = 0;
-    chunks.push(pngChunk('fcTL', control));
-    const compressed = deflateSync(indexedRows(frames[frameIndex].pixels, width, height), { level: 9 });
-    if (index === 0) chunks.push(pngChunk('IDAT', compressed));
-    else {
-      const frameData = Buffer.alloc(compressed.length + 4);
-      frameData.writeUInt32BE(sequence++, 0);
-      compressed.copy(frameData, 4);
-      chunks.push(pngChunk('fdAT', frameData));
-    }
-  });
-  chunks.push(pngChunk('IEND'));
-  return Buffer.concat(chunks).toString('base64');
-}
-const smooth01 = (edge0, edge1, value) => {
-  const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)));
-  return t * t * (3 - 2 * t);
-};
-const hashNoise = (x, y, seed) => {
-  const value = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
-  return value - Math.floor(value);
-};
-function valueNoise(x, y, seed = 0) {
-  const x0 = Math.floor(x);
-  const y0 = Math.floor(y);
-  const tx = x - x0;
-  const ty = y - y0;
-  const sx = tx * tx * (3 - 2 * tx);
-  const sy = ty * ty * (3 - 2 * ty);
-  const a = hashNoise(x0, y0, seed);
-  const b = hashNoise(x0 + 1, y0, seed);
-  const d = hashNoise(x0, y0 + 1, seed);
-  const e = hashNoise(x0 + 1, y0 + 1, seed);
-  const top = a + (b - a) * sx;
-  const bottom = d + (e - d) * sx;
-  return top + (bottom - top) * sy;
-}
-function fbm(x, y, seed) {
-  let total = 0;
-  let amplitude = .5;
-  let normalizer = 0;
-  for (let octave = 0; octave < 4; octave++) {
-    total += valueNoise(x, y, seed + octave * 17) * amplitude;
-    normalizer += amplitude;
-    x = x * 2.03 + 7.1;
-    y = y * 2.03 - 3.7;
-    amplitude *= .5;
-  }
-  return total / normalizer;
-}
-const LEVELS = c.ditherPalette.length;
-const CELL = effects.ditherScale;
-const shade = (tone, row, col) => {
-  if (tone <= 0.02) return 0;
-  const scaled = Math.min(1, tone) * (LEVELS - 1);
-  const base = Math.floor(scaled);
-  return Math.min(LEVELS - 1, base + (scaled - base > BAYER[row % 4][col % 4] / 16 ? 1 : 0));
-};
+// The header banner is the homepage banner of malekgarahellal.com, rendered
+// to a PNG by scripts/galaxy-banner.mjs in FindMalek/website (same shader,
+// colours and 8x8 Bayer dither, after the Big Bang). Re-copy
+// assets/og/galaxy-readme.png from there when the site banner changes.
+const banner = (await readFile(path.join(ROOT, 'assets', 'banner.png'))).toString('base64');
+const SCENE_H = 380;
 
-function resample(values, cols, passes, power) {
-  const n = values.length;
-  let out = Array.from({ length: cols }, (_, index) => {
-    const from = index * n / cols;
-    const to = (index + 1) * n / cols;
-    let sum = 0;
-    let weight = 0;
-    for (let k = Math.floor(from); k < Math.min(n, Math.ceil(to)); k++) {
-      const overlap = Math.min(to, k + 1) - Math.max(from, k);
-      if (overlap > 0) {
-        sum += values[k] * overlap;
-        weight += overlap;
-      }
-    }
-    return weight ? sum / weight : 0;
-  });
-  for (let pass = 0; pass < passes; pass++) out = out.map((value, index) => (out[Math.max(0, index - 1)] + value * 2 + out[Math.min(cols - 1, index + 1)]) / 4);
-  const peak = Math.log1p(Math.max(...out, 1e-9));
-  return out.map((value) => Math.pow(Math.log1p(value) / peak, power));
-}
-
-const SCENE_H = 300;
-const sceneCols = Math.ceil(W / CELL);
-const sceneRows = Math.ceil(SCENE_H / CELL);
-const axisRow = sceneRows * 0.52;
-const sceneAmps = data.history ? resample(data.history.weeks, sceneCols, 4, 1.1) : Array(sceneCols).fill(0);
-const halfHeight = (col) => 1.2 + (col / sceneCols) * 3.2 + sceneAmps[col] * sceneRows * 0.4;
-const peakWeek = data.history ? data.history.weeks.indexOf(Math.max(...data.history.weeks)) : -1;
-const nova = peakWeek < 0 ? null : { col: Math.min(sceneCols - 8, Math.max(8, Math.round((peakWeek + 0.5) / data.history.weeks.length * sceneCols))), row: axisRow };
-const galaxies = [];
-for (let seed = 0; galaxies.length < 7 && seed < 400; seed++) {
-  const col = Math.floor(sceneCols * (0.12 + 0.84 * hashNoise(seed, 1, 91)));
-  const radius = 5 + 4 * hashNoise(seed, 2, 92);
-  const room = halfHeight(col) - radius - 2;
-  if (room < 2 || (nova && Math.abs(col - nova.col) < 18) || galaxies.some((other) => Math.abs(other.col - col) < 19)) continue;
-  galaxies.push({ col, row: axisRow + (hashNoise(seed, 3, 93) * 2 - 1) * room, radius, tilt: hashNoise(seed, 4, 94) * Math.PI, flat: 0.45 + 0.4 * hashNoise(seed, 5, 95), spin: hashNoise(seed, 6, 96) > 0.5 ? 1 : -1 });
-}
-
-function universeFrame(phase) {
-  const tones = new Float32Array(sceneCols * sceneRows);
-  const put = (col, row, tone) => {
-    col = Math.round(col);
-    row = Math.round(row);
-    if (col >= 0 && col < sceneCols && row >= 0 && row < sceneRows) tones[row * sceneCols + col] = Math.max(tones[row * sceneCols + col], tone);
-  };
-  for (let row = 0; row < sceneRows; row++) {
-    for (let col = 0; col < sceneCols; col++) {
-      const hh = halfHeight(col);
-      const dy = Math.abs(row - axisRow);
-      const u = col / sceneCols;
-      const v = row / sceneRows;
-      let tone = 0;
-      if (dy < hh) {
-        const depth = dy / hh;
-        const cloud = smooth01(0.38, 0.82, fbm(u * 11 + phase * 0.02, v * 6 + 4, 5));
-        tone = (0.1 + 0.3 * cloud) * (1 - 0.55 * depth * depth) + 0.12 * Math.exp(-(1 - depth) * hh / 2.5);
-        if (hashNoise(col, row, 7) < 0.06) {
-          const b = hashNoise(col, row, 19);
-          tone = Math.max(tone, (0.35 + 0.65 * b) * (0.65 + 0.35 * Math.sin(phase * (1.2 + 2.2 * b) + b * 60)));
-        }
-        if (hh - dy < 1) tone = 1;
-      } else {
-        tone = 0.2 * Math.exp(-(dy - hh) / 2.2);
-        if (hashNoise(col, row, 11) < 0.006) tone = Math.max(tone, 0.25 + 0.35 * hashNoise(col, row, 13));
-      }
-      tones[row * sceneCols + col] = tone;
-    }
-  }
-  for (let col = 0; col < 14; col++) for (let row = Math.floor(axisRow - 8); row <= Math.ceil(axisRow + 8); row++) put(col, row, Math.exp(-Math.hypot(col, row - axisRow) / 3.2) * (0.9 + 0.1 * Math.sin(phase * 2)));
-  for (const galaxy of galaxies) {
-    const reach = Math.ceil(galaxy.radius * 1.7);
-    for (let oy = -reach; oy <= reach; oy++) {
-      for (let ox = -reach; ox <= reach; ox++) {
-        const x = ox * Math.cos(galaxy.tilt) + oy * Math.sin(galaxy.tilt);
-        const y = (-ox * Math.sin(galaxy.tilt) + oy * Math.cos(galaxy.tilt)) / galaxy.flat;
-        const r = Math.hypot(x, y);
-        if (r > galaxy.radius * 1.5) continue;
-        const arm = 0.5 + 0.5 * Math.cos(2 * (Math.atan2(y, x) - Math.log(r + 1) * 2.1 * galaxy.spin - phase * 0.5 * galaxy.spin));
-        const falloff = Math.exp(-r / (galaxy.radius * 0.7));
-        put(galaxy.col + ox, galaxy.row + oy, Math.min(1, falloff * (0.45 + 1.1 * arm) + 0.95 * Math.exp(-r * r / 2.4)));
-      }
-    }
-  }
-  if (nova) {
-    const pulse = 0.5 + 0.5 * Math.sin(phase);
-    const ring = 5 + 9 * pulse;
-    const reach = 22;
-    for (let oy = -reach; oy <= reach; oy++) {
-      for (let ox = -reach; ox <= reach; ox++) {
-        const r = Math.hypot(ox, oy * 1.15);
-        const glow = 0.55 * Math.exp(-r / (4 + 3 * pulse));
-        const shell = Math.exp(-(((r - ring) / 1.1) ** 2)) * (0.9 - 0.45 * pulse);
-        const ray = (Math.abs(ox) < 1 || Math.abs(oy) < 1 || Math.abs(Math.abs(ox) - Math.abs(oy)) < 1) && r < 7 + 8 * pulse ? 0.85 * (1 - r / (8 + 8 * pulse)) : 0;
-        put(nova.col + ox, nova.row + oy, Math.max(glow, shell, ray, r < 2 ? 1 : 0));
-      }
-    }
-  }
-  const pixels = new Uint8Array(sceneCols * sceneRows);
-  for (let row = 0; row < sceneRows; row++) for (let col = 0; col < sceneCols; col++) pixels[row * sceneCols + col] = shade(tones[row * sceneCols + col], row, col);
-  return { pixels, data: palettePng(pixels, sceneCols, sceneRows, c.ditherPalette) };
-}
-
-function universe() {
-  const image = (data, extra = '') => `<image x="0" y="0" width="${W}" height="${SCENE_H}" preserveAspectRatio="none" href="data:image/png;base64,${data}" ${extra}/>`;
-  if (!effects.dither) return `<rect width="${W}" height="${SCENE_H}" fill="${c.selected}"/>`;
-  const steps = Math.max(2, Math.round(motion.sceneDuration * motion.sceneFps));
-  const count = effects.animatedScene && motion.enabled ? Math.floor(steps / 2) + 1 : 1;
-  const frames = Array.from({ length: count }, (_, index) => universeFrame(count === 1 ? Math.PI / 2 : index * Math.PI * 2 / (count - 1)));
-  if (count === 1) return image(frames[0].data);
-  const order = [...Array(count).keys(), ...Array.from({ length: count - 2 }, (_, i) => count - 2 - i)];
-  const animated = animatedPalettePng(frames, order, sceneCols, sceneRows, c.ditherPalette, motion.sceneFps * speed);
-  return image(animated, 'class="motion"') + image(frames[0].data, 'class="reduced" style="display:none"');
+// Hairline ticks along the bottom of the scene, a long one every fifth.
+function ruler(y) {
+  const ticks = [];
+  for (let index = 0, x = 16; x <= W - 16; index++, x += 16) ticks.push(`<line x1="${x + .5}" x2="${x + .5}" y1="${y - (index % 5 ? 4 : 8)}" y2="${y}" stroke="${index % 5 ? c.line : c.text3}"/>`);
+  return ticks.join('');
 }
 
 function headerSvg() {
@@ -557,43 +288,31 @@ function headerSvg() {
   const bandH = 240;
   const H = bandY + bandH;
   const split = 535;
-  const { user, rank, history } = data;
-  const rankCell = rank
+  const { user, rank } = data;
+  const lowerLeft = rank
     ? statCell(split, bandY + bandH / 2, 172, bandH / 2, 'Open source rank', `#${rank.countryRank} ${rank.countryName}`, false, 'accent', `#${rank.worldRank} worldwide`)
-    : statCell(split, bandY + bandH / 2, 172, bandH / 2, 'Status', profile.state, false, 'ok');
-  const years = [];
-  if (history) {
-    const start = new Date(`${history.from}T00:00:00Z`).getTime();
-    const weeks = history.weeks.length;
-    for (let year = new Date(start).getUTCFullYear() + 1; year <= new Date().getUTCFullYear(); year++) {
-      const x = Math.round(((Date.UTC(year, 0, 1) - start) / 604800000) / weeks * W);
-      if (x > 24 && x < W - 40) years.push(`<line x1="${x + .5}" x2="${x + .5}" y1="${sceneY + 4}" y2="${sceneY + 24}" stroke="${c.line}"/><text x="${x + 8}" y="${sceneY + 19}" class="code-sm t3 cap">${year}</text>`);
-    }
-  }
-  const today = history && history.lastDay === new Date().toISOString().slice(0, 10) && history.lastCount > 0;
-  const tipY = sceneY + (axisRow - halfHeight(sceneCols - 1)) * CELL - 10;
-  const peakCount = history ? history.weeks[peakWeek] : 0;
-  const novaX = nova ? nova.col * CELL : 0;
-  const novaRight = novaX < W - 330;
-  const novaLabel = nova ? `<text x="${novaRight ? novaX + 66 : novaX - 66}" y="${sceneY + nova.row * CELL + 4}" text-anchor="${novaRight ? 'start' : 'end'}" class="code-sm t2 cap">supernova: peak week, ${peakCount} contributions</text>` : '';
-  const caption = history
-    ? `<text x="26" y="${bandY - 14}" class="code-sm t2 cap">${history.total.toLocaleString('en')} contributions since ${monthYear(history.from)}</text>${today ? `<text x="${W - 40}" y="${bandY - 14}" text-anchor="end" class="code-sm t2 cap">contributed today</text>${pendingMark(W - 30, bandY - 23)}${pendingMark(W - 14, tipY)}` : ''}`
-    : '';
-  const intro = wrap(profile.intro, 36, 3);
-  const body = `${panelHead(W, `${github.username} / README.md`, `github.com/${github.username}`, 'building')}
-    <g transform="translate(0 ${sceneY})">${universe()}</g>${years.join('')}${novaLabel}${caption}
+    : statCell(split, bandY + bandH / 2, 172, bandH / 2, 'Based', profile.location || profile.state);
+  const intro = wrap(profile.intro, 58, 2);
+  const host = new URL(profile.site).host.replace(/^www\./, '');
+  const body = `${panelHead(W, `${github.username} / README.md`, host, 'building')}
+    <image x="0" y="${sceneY}" width="${W}" height="${SCENE_H}" href="data:image/png;base64,${banner}"/>
+    <text x="20" y="${sceneY + 26}" class="micro t3 cap">${esc(`fig. 01  ${host} banner, 8x8 bayer, 4 tones`)}</text>
+    <text x="${W - 20}" y="${sceneY + 26}" text-anchor="end" class="micro t3 cap">${esc(profile.coordinates || '')}</text>
+    ${ruler(bandY)}
     <line x1="0" x2="${W}" y1="${bandY + .5}" y2="${bandY + .5}" stroke="${c.line}"/>
     <line x1="${split + .5}" x2="${split + .5}" y1="${bandY}" y2="${H}" stroke="${c.line}"/>
-    <image x="26" y="${bandY + 24}" width="192" height="192" href="data:image/png;base64,${avatar}"/><rect x="26.5" y="${bandY + 24.5}" width="191" height="191" fill="none" stroke="${c.line}"/>
-    <text x="246" y="${bandY + 70}" class="sans display t1">${esc(clamp(profile.name, 12))}</text>
-    <text x="248" y="${bandY + 94}" class="code-sm t3">${esc(clamp(profile.handle, 28))}</text>
-    ${intro.map((line, index) => `<text x="248" y="${bandY + 126 + index * 20}" class="sans body t2">${esc(line)}</text>`).join('')}
-    <text x="248" y="${bandY + 196}" class="micro t3">Now</text><text x="248" y="${bandY + 216}" class="code-sm t1">${esc(clamp(profile.status, 34))}</text>
+    <clipPath id="avatar"><rect x="26" y="${bandY + 28}" width="88" height="88" rx="18"/></clipPath>
+    <image x="26" y="${bandY + 28}" width="88" height="88" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice" style="image-rendering:auto" href="data:image/jpeg;base64,${avatar}"/>
+    <rect x="26.5" y="${bandY + 28.5}" width="87" height="87" rx="17.5" fill="none" stroke="${c.line}"/>
+    <text x="136" y="${bandY + 70}" class="sans display t1">${esc(clamp(profile.name, 22))}</text>
+    <text x="137" y="${bandY + 98}" class="code-sm t3">${esc(clamp(`${profile.handle} · ${profile.role}`, 44))}</text>
+    ${intro.map((line, index) => `<text x="26" y="${bandY + 154 + index * 21}" class="sans body t2">${esc(line)}</text>`).join('')}
+    <text x="26" y="${bandY + 214}" class="micro t3">Now</text><text x="70" y="${bandY + 214}" class="code-sm t1">${esc(clamp(profile.status, 52))}</text>
     ${statCell(split, bandY, 172, bandH / 2, 'Repositories', compact(user.public_repos))}
     ${statCell(split + 172, bandY, W - split - 172, bandH / 2, 'Followers', compact(user.followers), true)}
-    ${rankCell}
+    ${lowerLeft}
     ${statCell(split + 172, bandY + bandH / 2, W - split - 172, bandH / 2, 'Focus', profile.focus, true)}`;
-  return shell(W, H, `${profile.name}, ${profile.role}. ${history ? `${history.total} contributions since ${monthYear(history.from)}, drawn as an expanding universe with a supernova at the busiest week.` : ''}${rank ? ` #${rank.countryRank} open source contributor in ${rank.countryName}, #${rank.worldRank} worldwide.` : ''}`, body);
+  return shell(W, H, `${profile.name}, ${profile.role}. Under the banner of ${new URL(profile.site).host}, a dithered spiral galaxy.${rank ? ` #${rank.countryRank} open source contributor in ${rank.countryName}, #${rank.worldRank} worldwide.` : ''}`, body);
 }
 
 function statCell(x, y, width, height, label, value, rightEdge = false, valueClass = 't1', sub = '') {
@@ -602,7 +321,10 @@ function statCell(x, y, width, height, label, value, rightEdge = false, valueCla
 
 const stars = (n) => `${n} ${n === 1 ? 'star' : 'stars'}`;
 const repoMeta = (repo) => (repo.stargazers_count ? stars(repo.stargazers_count) : '');
-const repoUrl = (repo) => repo.homepage?.trim() || repo.html_url;
+// Featured cards read like the site's selected work: its line, its meta and
+// a link to the case study.
+const caseStudy = (repo) => github.caseStudies?.[repo.name.toLowerCase()];
+const repoUrl = (repo) => caseStudy(repo)?.url || repo.homepage?.trim() || repo.html_url;
 const homepageHost = (repo) => repo.homepage?.trim() ? new URL(repo.homepage).host.replace(/^www\./, '') : repo.full_name.split('/')[0];
 
 const COVER_W = W / 2;
@@ -615,23 +337,21 @@ function coverImage(repo) {
 
 function projectSvg(repo, cover) {
   const width = COVER_W;
-  const activity = data.activity?.[repo.full_name];
-  const lines = wrap(repo.description, 44, 2);
+  const study = caseStudy(repo);
+  const lines = wrap(study?.description || repo.description, 56, 2);
   const coverY = 38;
   const stripY = coverY + COVER_H;
   const y0 = stripY + 34;
   const visual = cover
     ? `<rect x="0" y="${coverY}" width="${width}" height="${COVER_H}" fill="${c.well}"/><image x="0" y="${coverY}" width="${width}" height="${COVER_H}" preserveAspectRatio="xMidYMin slice" style="image-rendering:auto" href="data:image/jpeg;base64,${cover}"/>`
     : `<rect x="0" y="${coverY}" width="${width}" height="${COVER_H}" fill="${c.well}"/><text x="${width / 2}" y="${coverY + COVER_H / 2 + 8}" text-anchor="middle" class="sans display t3" font-size="32">${esc(repo.name)}</text>`;
-  const strip = activity
-    ? `<text x="12" y="${stripY + 22}" class="code-sm t3">Commits per week, ${date(activity.from)} to today</text><text x="${width - 12}" y="${stripY + 22}" text-anchor="end" class="code-sm t2">${activity.total.toLocaleString('en')} total, peak ${activity.peak}</text>`
-    : `<text x="12" y="${stripY + 22}" class="code-sm t3">No commit history yet</text>`;
-  const body = `${panelHead(width, repo.name, homepageHost(repo))}${visual}
+  const strip = `<text x="12" y="${stripY + 22}" class="code-sm t3">${esc(clamp(study?.meta || repo.language || 'GitHub repository', 46))}</text>${study ? `<text x="${width - 12}" y="${stripY + 22}" text-anchor="end" class="code-sm t2">case study</text>` : ''}`;
+  const body = `${panelHead(width, repo.name, study ? new URL(study.url).pathname : homepageHost(repo))}${visual}
     <rect x="0" y="${stripY}" width="${width}" height="34" fill="${c.panel}"/><line x1="0" x2="${width}" y1="${stripY + .5}" y2="${stripY + .5}" stroke="${c.line}"/>${strip}
     <line x1="0" x2="${width}" y1="${y0 + .5}" y2="${y0 + .5}" stroke="${c.line}"/>
     <text x="20" y="${y0 + 36}" class="sans body t1">${esc(lines[0] || '')}</text><text x="20" y="${y0 + 57}" class="sans body t1">${esc(lines[1] || '')}</text>
     <text x="20" y="${y0 + 98}" class="code-sm t3">${esc(repo.language || 'mixed')}</text><text x="${width - 20}" y="${y0 + 98}" text-anchor="end" class="code-sm t3">${esc(repoMeta(repo))}</text>`;
-  return shell(width, y0 + 120, `${repo.full_name}: ${repo.description || 'GitHub repository'}`, body);
+  return shell(width, y0 + 120, `${repo.full_name}: ${study?.description || repo.description || 'GitHub repository'}`, body);
 }
 
 function reposSvg(repos) {
@@ -653,7 +373,7 @@ function postsSvg(posts) {
     const meta = `${dateLong(post.published)}${post.minutes ? ` · ${post.minutes} min` : ''}`;
     return `${index ? `<line x1="0" x2="${W}" y1="${y + .5}" y2="${y + .5}" stroke="${c.lineFaint}"/>` : ''}<text x="16" y="${y + 32}" class="sans" font-size="15" fill="${c.text1}">${esc(clamp(post.title, 64))}</text><text x="${W - 16}" y="${y + 32}" text-anchor="end" class="code-sm t3">${esc(meta)}</text>`;
   }).join('');
-  return shell(W, headerH + posts.length * rowH, `Latest writing on ${new URL(blog.url).host}: ${posts.map((post) => post.title).join('; ')}`, `${panelHead(W, 'writing', `${new URL(blog.link || blog.url).host}/blogs`)}${rows}`);
+  return shell(W, headerH + posts.length * rowH, `Latest writing on ${new URL(blog.url).host}: ${posts.map((post) => post.title).join('; ')}`, `${panelHead(W, 'writing', (() => { const url = new URL(blog.link || blog.url); return `${url.host.replace(/^www\./, '')}${url.pathname}`; })())}${rows}`);
 }
 
 function statsSvg(stats, streak) {
@@ -692,13 +412,13 @@ function linkSvg(label, width = W / 4) {
 function readme(featured, more, posts, links) {
   const img = (name, alt, width = '100%') => `<img src="./profile/generated/${name}.svg?v=${assetVersion}" width="${width}" alt="${esc(alt)}">`;
   const headerAlt = `${profile.name}, ${profile.role}. ${data.user.public_repos} repositories, ${data.user.followers} followers${data.rank ? `, #${data.rank.countryRank} open source contributor in ${data.rank.countryName}` : ''}`;
-  const cards = featured.map((repo, index) => `<a href="${repoUrl(repo)}">${img(`project-${String(index + 1).padStart(2, '0')}`, `${repo.name}: ${repo.description || 'GitHub repository'}`, '50%')}</a>`).join('');
+  const cards = featured.map((repo, index) => `<a href="${repoUrl(repo)}">${img(`project-${String(index + 1).padStart(2, '0')}`, `${repo.name}: ${caseStudy(repo)?.description || repo.description || 'GitHub repository'}`, '50%')}</a>`).join('');
   const list = more.length ? `<a href="https://github.com/${github.username}?tab=repositories">${img('repos', `More repositories by ${github.username}: ${more.map((repo) => `${repo.name} (${repo.language || 'mixed'}, ${repo.stargazers_count} stars) ${repo.description || ''}`.trim()).join('; ')}`)}</a>\n\n` : '';
   const writing = posts.length ? `<a href="${blog.link || blog.url}">${img('posts', `Latest writing: ${posts.map((post) => post.title).join('; ')}`)}</a>\n\n` : '';
-  const stats = data.stats ? `<a href="https://github.com/${github.username}">${img('stats', `Stats: ${data.stats.stars} stars, ${data.stats.commits} commits, ${data.stats.pulls} pull requests, ${data.stats.issues} issues${data.streak ? `, current streak ${data.streak.current.length} days, longest ${data.streak.longest.length} days` : ''}`)}</a>\n\n` : '';
+  const stats = layout.showStats && data.stats ? `<a href="https://github.com/${github.username}">${img('stats', `Stats: ${data.stats.stars} stars, ${data.stats.commits} commits, ${data.stats.pulls} pull requests, ${data.stats.issues} issues${data.streak ? `, current streak ${data.streak.current.length} days, longest ${data.streak.longest.length} days` : ''}`)}</a>\n\n` : '';
   const linkCells = links.map((link, index) => `<a href="${link.url}">${img(`link-${String(index + 1).padStart(2, '0')}`, link.label, `${100 / links.length}%`)}</a>`).join('');
   return `<!-- Generated by scripts/build-profile.mjs. Edit profile.config.json, not this file. -->
-<p align="center"><a href="${github.username === 'FindMalek' ? 'https://www.findmalek.com' : `https://github.com/${github.username}`}">${img('header', headerAlt)}</a></p>
+<p align="center"><a href="${profile.site || `https://github.com/${github.username}`}">${img('header', headerAlt)}</a></p>
 
 ${cards}
 
@@ -717,7 +437,7 @@ assetVersion = createHash('sha256')
   .update(JSON.stringify(config))
   .update(JSON.stringify(data))
   .update(generatorSource)
-  .update(monoFont)
+  .update(Object.values(FONTS).map((font) => font.data).join(''))
   .update(avatar)
   .update(covers.join(''))
   .digest('hex')
@@ -726,7 +446,7 @@ await writeFile(path.join(OUT, 'header.svg'), headerSvg());
 await Promise.all(featured.map((repo, index) => writeFile(path.join(OUT, `project-${String(index + 1).padStart(2, '0')}.svg`), projectSvg(repo, covers[index]))));
 if (more.length) await writeFile(path.join(OUT, 'repos.svg'), reposSvg(more));
 if (posts.length) await writeFile(path.join(OUT, 'posts.svg'), postsSvg(posts));
-if (data.stats) await writeFile(path.join(OUT, 'stats.svg'), statsSvg(data.stats, data.streak));
+if (layout.showStats && data.stats) await writeFile(path.join(OUT, 'stats.svg'), statsSvg(data.stats, data.streak));
 await Promise.all(links.map((link, index) => writeFile(path.join(OUT, `link-${String(index + 1).padStart(2, '0')}.svg`), linkSvg(link.label, W / links.length))));
 await writeFile(path.join(ROOT, 'README.md'), readme(featured, more, posts, links));
 console.log(`Built profile for @${github.username}: ${featured.length} featured, ${more.length} listed, ${posts.length} posts.`);
