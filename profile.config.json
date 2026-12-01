@@ -2,56 +2,54 @@
   "$schema": "./profile.config.schema.json",
   "github": {
     "username": "FindMalek",
-    "featuredRepos": [
-      {
-        "repo": "FindMalek/dukkani",
-        "solidButton": true,
-        "ctaLabel": "Visit project",
-        "ctaArrow": null,
-        "showRepoPath": false,
-        "projectUrl": "https://dukkani.co",
-        "showBanner": true,
-        "autoOgImage": true,
-        "ogSourceUrl": "https://dukkani.co",
-        "bannerUrl": ""
-      },
-      {
-        "repo": "FindMalek/guesswork",
-        "solidButton": true,
-        "ctaLabel": "Visit project",
-        "ctaArrow": null,
-        "showRepoPath": false,
-        "projectUrl": "https://guesswork.findmalek.com",
-        "showBanner": true,
-        "autoOgImage": true,
-        "ogSourceUrl": "https://guesswork.findmalek.com",
-        "bannerUrl": ""
-      }
+    "exclude": [
+      "FindMalek"
     ],
-    "moreRepos": [
-      "website",
+    "featured": [
       "ceraghit",
       "lodesong",
       "ritorno",
-      "zero-locker",
-      "lyterion",
-      "Syncify"
-    ]
+      "guesswork"
+    ],
+    "list": 3,
+    "caseStudies": {
+      "ceraghit": {
+        "url": "https://www.malekgarahellal.com/projects/ceraghit",
+        "meta": "Freelance · Web, dashboard, API",
+        "description": "A storefront in French, English and Arabic, an owner dashboard made for a phone, and a preview environment for every pull request."
+      },
+      "lodesong": {
+        "url": "https://www.malekgarahellal.com/projects/lodesong",
+        "meta": "Personal · Web, iOS, desktop",
+        "description": "Streams my library from my home lab: gapless playback, offline albums, typo-tolerant search and a shortcut for everything."
+      },
+      "ritorno": {
+        "url": "https://www.malekgarahellal.com/projects/ritorno",
+        "meta": "Personal · Web, WhatsApp",
+        "description": "A guest scans a code, says yes to WhatsApp or email, and the hotel hears about a bad stay the same day."
+      },
+      "guesswork": {
+        "url": "https://www.malekgarahellal.com/projects/guesswork",
+        "meta": "Open source · zsh plugin",
+        "description": "Type gst, get git status. Ranks your shell history by intent instead of by prefix, across four model providers."
+      }
+    }
   },
-  "projects": {
-    "bannersEnabled": true,
-    "autoOgImages": true,
-    "bannerHeight": 220,
-    "bannerFit": "contain"
+  "blog": {
+    "url": "https://www.malekgarahellal.com/blog",
+    "limit": 5
   },
   "profile": {
-    "name": "malek",
+    "name": "Malek Gara-Hellal",
     "handle": "@FindMalek",
-    "role": "ai + backend engineer",
-    "intro": "Building AI, backend, web and open source tools.",
-    "status": "shipping ceraghit, lodesong and guesswork",
-    "focus": "AI/backend",
+    "role": "senior full-stack engineer",
+    "intro": "Building AI products: LLM pipelines with evals at Jobflow, and products like Ceraghit, lodesong and Ritorno.",
+    "status": "ceraghit, lodesong, guesswork",
+    "focus": "AI products",
     "state": "active",
+    "location": "Monastir, TN",
+    "coordinates": "35.76° N 10.81° E",
+    "site": "https://www.malekgarahellal.com",
     "links": [
       {
         "label": "portfolio",
@@ -72,49 +70,31 @@
     ]
   },
   "theme": {
-    "page": "#13161b",
-    "panel": "#1a1e25",
-    "well": "#20252d",
-    "text1": "#f2f4f7",
-    "text2": "#c3c9d2",
-    "text3": "#8b94a1",
-    "line": "#2f3641",
-    "lineFaint": "#252b34",
-    "accent": "#3b82f6",
-    "accentText": "#3b82f6",
-    "selected": "#0f2447",
-    "ok": "#c3c9d2",
-    "warn": "#a8b0bc",
-    "fail": "#e0e4ea",
-    "languageFallback": "#8b94a1",
-    "auroraPalette": [
-      "#0c1017",
-      "#1b2a44",
-      "#24457f",
-      "#2f66c9",
-      "#5b95f0",
-      "#a9c8ff"
-    ],
-    "buttonBorder": "#2f66c9",
-    "buttonText": "#ffffff"
+    "page": "#0a0a0a",
+    "panel": "#121212",
+    "well": "#0e0e0e",
+    "text1": "#e8e8e8",
+    "text2": "#a8a8a8",
+    "text3": "#868686",
+    "line": "#222222",
+    "lineFaint": "#171717",
+    "accent": "#5ba0fa",
+    "selected": "#171717",
+    "ok": "#a8a8a8",
+    "warn": "#989898",
+    "fail": "#e8e8e8",
+    "languageFallback": "#868686"
   },
   "motion": {
     "enabled": true,
     "speed": 1,
-    "auroraDuration": 9,
-    "auroraFps": 30,
     "pendingDuration": 0.8
   },
   "effects": {
-    "dither": true,
-    "ditherScale": 4,
-    "ditherStrength": 0.82,
-    "animatedAurora": true,
     "pendingMark": true
   },
   "layout": {
     "width": 880,
-    "projectColumns": 2,
     "showStats": false,
     "showUpdatedAt": true
   },

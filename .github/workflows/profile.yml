@@ -12,6 +12,8 @@ on:
       - scripts/build-profile.mjs
       - scripts/check-profile.mjs
       - fonts/**
+      - profile/avatar.jpg
+      - assets/**
       - package.json
       - LICENSE
 
