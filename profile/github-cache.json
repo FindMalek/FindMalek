@@ -17,15 +17,15 @@
       "updated_at": "2026-10-31T16:42:32Z",
       "topics": []
     },
-    "zero-locker": {
-      "name": "zero-locker",
-      "full_name": "FindMalek/zero-locker",
-      "html_url": "https://github.com/FindMalek/zero-locker",
-      "description": "Secure password management made simple.",
+    "lyterion": {
+      "name": "lyterion",
+      "full_name": "FindMalek/lyterion",
+      "html_url": "https://github.com/FindMalek/lyterion",
+      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
       "language": "TypeScript",
-      "stargazers_count": 3,
+      "stargazers_count": 0,
       "forks_count": 0,
-      "updated_at": "2026-07-21T01:05:19Z",
+      "updated_at": "2026-11-04T06:51:11Z",
       "topics": []
     },
     "sonaraem": {
@@ -38,6 +38,35 @@
       "forks_count": 8,
       "updated_at": "2026-11-25T09:29:53Z",
       "topics": []
+    },
+    "muslim-fasting": {
+      "name": "muslim-fasting",
+      "full_name": "FindMalek/muslim-fasting",
+      "html_url": "https://github.com/FindMalek/muslim-fasting",
+      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 1,
+      "updated_at": "2026-02-28T13:35:20Z",
+      "topics": []
+    },
+    "FindMalek/guesswork": {
+      "name": "guesswork",
+      "full_name": "FindMalek/guesswork",
+      "html_url": "https://github.com/FindMalek/guesswork",
+      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
+      "language": "TypeScript",
+      "stargazers_count": 4,
+      "forks_count": 1,
+      "updated_at": "2026-11-25T09:51:05Z",
+      "topics": [
+        "ai",
+        "autocomplete",
+        "cli",
+        "terminal",
+        "typescript",
+        "zsh"
+      ]
     },
     "Syncify": {
       "name": "Syncify",
@@ -62,35 +91,6 @@
         "track"
       ]
     },
-    "lyterion": {
-      "name": "lyterion",
-      "full_name": "FindMalek/lyterion",
-      "html_url": "https://github.com/FindMalek/lyterion",
-      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
-      "language": "TypeScript",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-11-04T06:51:11Z",
-      "topics": []
-    },
-    "FindMalek/guesswork": {
-      "name": "guesswork",
-      "full_name": "FindMalek/guesswork",
-      "html_url": "https://github.com/FindMalek/guesswork",
-      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
-      "language": "TypeScript",
-      "stargazers_count": 4,
-      "forks_count": 1,
-      "updated_at": "2026-11-25T09:51:05Z",
-      "topics": [
-        "ai",
-        "autocomplete",
-        "cli",
-        "terminal",
-        "typescript",
-        "zsh"
-      ]
-    },
     "lodesong": {
       "name": "lodesong",
       "full_name": "FindMalek/lodesong",
@@ -109,6 +109,17 @@
         "subsonic"
       ]
     },
+    "zero-locker": {
+      "name": "zero-locker",
+      "full_name": "FindMalek/zero-locker",
+      "html_url": "https://github.com/FindMalek/zero-locker",
+      "description": "Secure password management made simple.",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "updated_at": "2026-07-21T01:05:19Z",
+      "topics": []
+    },
     "website": {
       "name": "website",
       "full_name": "FindMalek/website",
@@ -119,17 +130,6 @@
       "forks_count": 0,
       "updated_at": "2026-11-09T09:32:20Z",
       "topics": []
-    },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
-      "topics": []
     }
   },
   "rank": {
@@ -139,19 +139,19 @@
     "total": 213
   },
   "streak": {
-    "total": 7638,
+    "total": 7685,
     "current": {
-      "length": 100,
+      "length": 102,
       "start": "2026-08-30",
-      "end": "2026-12-07"
+      "end": "2026-12-09"
     },
     "longest": {
-      "length": 100,
+      "length": 102,
       "start": "2026-08-30",
-      "end": "2026-12-07"
+      "end": "2026-12-09"
     },
     "from": "2025-12-07",
-    "to": "2026-12-08",
+    "to": "2026-12-09",
     "levels": [
       1,
       1,
@@ -519,14 +519,15 @@
       1,
       1,
       1,
-      0
+      1,
+      1
     ]
   },
   "stats": {
     "stars": 79,
-    "commits": 4266,
-    "pulls": 1796,
-    "issues": 2322,
+    "commits": 4283,
+    "pulls": 1818,
+    "issues": 2324,
     "languages": [
       {
         "name": "TypeScript",
