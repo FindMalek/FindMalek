@@ -6,15 +6,26 @@
     "following": 132
   },
   "repos": {
-    "website": {
-      "name": "website",
-      "full_name": "FindMalek/website",
-      "html_url": "https://github.com/FindMalek/website",
-      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
+    "muslim-fasting": {
+      "name": "muslim-fasting",
+      "full_name": "FindMalek/muslim-fasting",
+      "html_url": "https://github.com/FindMalek/muslim-fasting",
+      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
       "language": "TypeScript",
-      "stargazers_count": 5,
-      "forks_count": 0,
-      "updated_at": "2026-11-09T09:32:20Z",
+      "stargazers_count": 3,
+      "forks_count": 1,
+      "updated_at": "2026-02-28T13:35:20Z",
+      "topics": []
+    },
+    "sonaraem": {
+      "name": "sonaraem",
+      "full_name": "FindMalek/sonaraem",
+      "html_url": "https://github.com/FindMalek/sonaraem",
+      "description": "A personal music intelligence system that continuously classifies, clusters, and optimizes your Spotify library.",
+      "language": "MDX",
+      "stargazers_count": 3,
+      "forks_count": 8,
+      "updated_at": "2026-11-25T09:29:53Z",
       "topics": []
     },
     "FindMalek/dukkani": {
@@ -28,23 +39,16 @@
       "updated_at": "2026-10-31T16:42:32Z",
       "topics": []
     },
-    "lodesong": {
-      "name": "lodesong",
-      "full_name": "FindMalek/lodesong",
-      "html_url": "https://github.com/FindMalek/lodesong",
-      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
+    "website": {
+      "name": "website",
+      "full_name": "FindMalek/website",
+      "html_url": "https://github.com/FindMalek/website",
+      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
       "language": "TypeScript",
-      "stargazers_count": 1,
+      "stargazers_count": 5,
       "forks_count": 0,
-      "updated_at": "2026-11-25T09:56:52Z",
-      "topics": [
-        "bun",
-        "music-player",
-        "navidrome",
-        "react",
-        "self-hosted",
-        "subsonic"
-      ]
+      "updated_at": "2026-11-09T09:32:20Z",
+      "topics": []
     },
     "FindMalek/guesswork": {
       "name": "guesswork",
@@ -87,27 +91,23 @@
         "track"
       ]
     },
-    "sonaraem": {
-      "name": "sonaraem",
-      "full_name": "FindMalek/sonaraem",
-      "html_url": "https://github.com/FindMalek/sonaraem",
-      "description": "A personal music intelligence system that continuously classifies, clusters, and optimizes your Spotify library.",
-      "language": "MDX",
-      "stargazers_count": 3,
-      "forks_count": 8,
-      "updated_at": "2026-11-25T09:29:53Z",
-      "topics": []
-    },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
+    "lodesong": {
+      "name": "lodesong",
+      "full_name": "FindMalek/lodesong",
+      "html_url": "https://github.com/FindMalek/lodesong",
+      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
       "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
-      "topics": []
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-25T09:56:52Z",
+      "topics": [
+        "bun",
+        "music-player",
+        "navidrome",
+        "react",
+        "self-hosted",
+        "subsonic"
+      ]
     },
     "lyterion": {
       "name": "lyterion",
@@ -139,19 +139,19 @@
     "total": 213
   },
   "streak": {
-    "total": 7689,
+    "total": 7691,
     "current": {
-      "length": 104,
+      "length": 105,
       "start": "2026-08-30",
-      "end": "2026-12-11"
+      "end": "2026-12-12"
     },
     "longest": {
-      "length": 104,
+      "length": 105,
       "start": "2026-08-30",
-      "end": "2026-12-11"
+      "end": "2026-12-12"
     },
     "from": "2025-12-07",
-    "to": "2026-12-11",
+    "to": "2026-12-12",
     "levels": [
       1,
       1,
@@ -508,6 +508,7 @@
       3,
       1,
       4,
+      1,
       1,
       1,
       1,
