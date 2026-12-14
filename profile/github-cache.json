@@ -6,28 +6,6 @@
     "following": 132
   },
   "repos": {
-    "FindMalek/dukkani": {
-      "name": "dukkani",
-      "full_name": "FindMalek/dukkani",
-      "html_url": "https://github.com/FindMalek/dukkani",
-      "description": "Create your online shop in minutes — no code, no stress.",
-      "language": "TypeScript",
-      "stargazers_count": 10,
-      "forks_count": 4,
-      "updated_at": "2026-10-31T16:42:32Z",
-      "topics": []
-    },
-    "zero-locker": {
-      "name": "zero-locker",
-      "full_name": "FindMalek/zero-locker",
-      "html_url": "https://github.com/FindMalek/zero-locker",
-      "description": "Secure password management made simple.",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 0,
-      "updated_at": "2026-07-21T01:05:19Z",
-      "topics": []
-    },
     "FindMalek/guesswork": {
       "name": "guesswork",
       "full_name": "FindMalek/guesswork",
@@ -46,17 +24,6 @@
         "zsh"
       ]
     },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
-      "topics": []
-    },
     "sonaraem": {
       "name": "sonaraem",
       "full_name": "FindMalek/sonaraem",
@@ -64,7 +31,7 @@
       "description": "A personal music intelligence system that continuously classifies, clusters, and optimizes your Spotify library.",
       "language": "MDX",
       "stargazers_count": 3,
-      "forks_count": 8,
+      "forks_count": 7,
       "updated_at": "2026-11-25T09:29:53Z",
       "topics": []
     },
@@ -77,6 +44,17 @@
       "stargazers_count": 5,
       "forks_count": 0,
       "updated_at": "2026-11-09T09:32:20Z",
+      "topics": []
+    },
+    "FindMalek/dukkani": {
+      "name": "dukkani",
+      "full_name": "FindMalek/dukkani",
+      "html_url": "https://github.com/FindMalek/dukkani",
+      "description": "Create your online shop in minutes — no code, no stress.",
+      "language": "TypeScript",
+      "stargazers_count": 10,
+      "forks_count": 4,
+      "updated_at": "2026-10-31T16:42:32Z",
       "topics": []
     },
     "lodesong": {
@@ -96,6 +74,28 @@
         "self-hosted",
         "subsonic"
       ]
+    },
+    "muslim-fasting": {
+      "name": "muslim-fasting",
+      "full_name": "FindMalek/muslim-fasting",
+      "html_url": "https://github.com/FindMalek/muslim-fasting",
+      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 1,
+      "updated_at": "2026-02-28T13:35:20Z",
+      "topics": []
+    },
+    "lyterion": {
+      "name": "lyterion",
+      "full_name": "FindMalek/lyterion",
+      "html_url": "https://github.com/FindMalek/lyterion",
+      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-04T06:51:11Z",
+      "topics": []
     },
     "Syncify": {
       "name": "Syncify",
@@ -120,38 +120,38 @@
         "track"
       ]
     },
-    "lyterion": {
-      "name": "lyterion",
-      "full_name": "FindMalek/lyterion",
-      "html_url": "https://github.com/FindMalek/lyterion",
-      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
+    "zero-locker": {
+      "name": "zero-locker",
+      "full_name": "FindMalek/zero-locker",
+      "html_url": "https://github.com/FindMalek/zero-locker",
+      "description": "Secure password management made simple.",
       "language": "TypeScript",
-      "stargazers_count": 0,
+      "stargazers_count": 3,
       "forks_count": 0,
-      "updated_at": "2026-11-04T06:51:11Z",
+      "updated_at": "2026-07-21T01:05:19Z",
       "topics": []
     }
   },
   "rank": {
     "countryRank": 1,
-    "worldRank": 601,
+    "worldRank": 332,
     "countryName": "Tunisia",
-    "total": 213
+    "total": 215
   },
   "streak": {
-    "total": 7670,
+    "total": 7671,
     "current": {
-      "length": 105,
+      "length": 106,
       "start": "2026-08-30",
-      "end": "2026-12-12"
+      "end": "2026-12-13"
     },
     "longest": {
-      "length": 105,
+      "length": 106,
       "start": "2026-08-30",
-      "end": "2026-12-12"
+      "end": "2026-12-13"
     },
     "from": "2025-12-14",
-    "to": "2026-12-13",
+    "to": "2026-12-14",
     "levels": [
       1,
       1,
@@ -517,12 +517,13 @@
       1,
       1,
       1,
+      1,
       0
     ]
   },
   "stats": {
     "stars": 79,
-    "commits": 4283,
+    "commits": 4282,
     "pulls": 1818,
     "issues": 2324,
     "languages": [
