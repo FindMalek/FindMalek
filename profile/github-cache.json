@@ -6,16 +6,67 @@
     "following": 132
   },
   "repos": {
+    "website": {
+      "name": "website",
+      "full_name": "FindMalek/website",
+      "html_url": "https://github.com/FindMalek/website",
+      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
+      "language": "TypeScript",
+      "stargazers_count": 5,
+      "forks_count": 0,
+      "updated_at": "2026-11-09T09:32:20Z",
+      "topics": []
+    },
+    "FindMalek/dukkani": {
+      "name": "dukkani",
+      "full_name": "FindMalek/dukkani",
+      "html_url": "https://github.com/FindMalek/dukkani",
+      "description": "Create your online shop in minutes — no code, no stress.",
+      "language": "TypeScript",
+      "stargazers_count": 10,
+      "forks_count": 4,
+      "updated_at": "2026-10-31T16:42:32Z",
+      "topics": []
+    },
+    "lyterion": {
+      "name": "lyterion",
+      "full_name": "FindMalek/lyterion",
+      "html_url": "https://github.com/FindMalek/lyterion",
+      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-11-04T06:51:11Z",
+      "topics": []
+    },
     "sonaraem": {
       "name": "sonaraem",
       "full_name": "FindMalek/sonaraem",
       "html_url": "https://github.com/FindMalek/sonaraem",
-      "description": "A personal music intelligence system that continuously classifies, clusters, and optimizes your Spotify library.",
+      "description": "Retired, no longer maintained. Synced a Spotify library, classified every track with an LLM and built mood playlists. I moved on to lodesong.",
       "language": "MDX",
       "stargazers_count": 3,
       "forks_count": 7,
-      "updated_at": "2026-11-25T09:29:53Z",
+      "updated_at": "2026-12-16T07:33:02Z",
       "topics": []
+    },
+    "FindMalek/guesswork": {
+      "name": "guesswork",
+      "full_name": "FindMalek/guesswork",
+      "html_url": "https://github.com/FindMalek/guesswork",
+      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
+      "language": "TypeScript",
+      "stargazers_count": 4,
+      "forks_count": 1,
+      "updated_at": "2026-11-25T09:51:05Z",
+      "topics": [
+        "ai",
+        "autocomplete",
+        "cli",
+        "terminal",
+        "typescript",
+        "zsh"
+      ]
     },
     "Syncify": {
       "name": "Syncify",
@@ -39,68 +90,6 @@
         "spotify",
         "track"
       ]
-    },
-    "FindMalek/dukkani": {
-      "name": "dukkani",
-      "full_name": "FindMalek/dukkani",
-      "html_url": "https://github.com/FindMalek/dukkani",
-      "description": "Create your online shop in minutes — no code, no stress.",
-      "language": "TypeScript",
-      "stargazers_count": 10,
-      "forks_count": 4,
-      "updated_at": "2026-10-31T16:42:32Z",
-      "topics": []
-    },
-    "FindMalek/guesswork": {
-      "name": "guesswork",
-      "full_name": "FindMalek/guesswork",
-      "html_url": "https://github.com/FindMalek/guesswork",
-      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
-      "language": "TypeScript",
-      "stargazers_count": 4,
-      "forks_count": 1,
-      "updated_at": "2026-11-25T09:51:05Z",
-      "topics": [
-        "ai",
-        "autocomplete",
-        "cli",
-        "terminal",
-        "typescript",
-        "zsh"
-      ]
-    },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
-      "topics": []
-    },
-    "website": {
-      "name": "website",
-      "full_name": "FindMalek/website",
-      "html_url": "https://github.com/FindMalek/website",
-      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
-      "language": "TypeScript",
-      "stargazers_count": 5,
-      "forks_count": 0,
-      "updated_at": "2026-11-09T09:32:20Z",
-      "topics": []
-    },
-    "lyterion": {
-      "name": "lyterion",
-      "full_name": "FindMalek/lyterion",
-      "html_url": "https://github.com/FindMalek/lyterion",
-      "description": "Personal self-hosted tool that moves a whole Spotify library to Navidrome, finding every track across many sources",
-      "language": "TypeScript",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-11-04T06:51:11Z",
-      "topics": []
     },
     "zero-locker": {
       "name": "zero-locker",
@@ -130,6 +119,17 @@
         "self-hosted",
         "subsonic"
       ]
+    },
+    "muslim-fasting": {
+      "name": "muslim-fasting",
+      "full_name": "FindMalek/muslim-fasting",
+      "html_url": "https://github.com/FindMalek/muslim-fasting",
+      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 1,
+      "updated_at": "2026-02-28T13:35:20Z",
+      "topics": []
     }
   },
   "rank": {
@@ -139,19 +139,19 @@
     "total": 215
   },
   "streak": {
-    "total": 7673,
+    "total": 7682,
     "current": {
-      "length": 108,
+      "length": 109,
       "start": "2026-08-30",
-      "end": "2026-12-15"
+      "end": "2026-12-16"
     },
     "longest": {
-      "length": 108,
+      "length": 109,
       "start": "2026-08-30",
-      "end": "2026-12-15"
+      "end": "2026-12-16"
     },
     "from": "2025-12-14",
-    "to": "2026-12-15",
+    "to": "2026-12-16",
     "levels": [
       1,
       1,
@@ -519,14 +519,15 @@
       1,
       1,
       1,
+      1,
       1
     ]
   },
   "stats": {
     "stars": 79,
-    "commits": 4282,
-    "pulls": 1818,
-    "issues": 2324,
+    "commits": 4283,
+    "pulls": 1823,
+    "issues": 2325,
     "languages": [
       {
         "name": "TypeScript",
