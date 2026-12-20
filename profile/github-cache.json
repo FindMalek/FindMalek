@@ -17,16 +17,34 @@
       "updated_at": "2026-10-31T16:42:32Z",
       "topics": []
     },
-    "sonaraem": {
-      "name": "sonaraem",
-      "full_name": "FindMalek/sonaraem",
-      "html_url": "https://github.com/FindMalek/sonaraem",
-      "description": "Retired, no longer maintained. Synced a Spotify library, classified every track with an LLM and built mood playlists. I moved on to lodesong.",
-      "language": "MDX",
+    "zero-locker": {
+      "name": "zero-locker",
+      "full_name": "FindMalek/zero-locker",
+      "html_url": "https://github.com/FindMalek/zero-locker",
+      "description": "Secure password management made simple.",
+      "language": "TypeScript",
       "stargazers_count": 3,
-      "forks_count": 7,
-      "updated_at": "2026-12-16T07:33:02Z",
+      "forks_count": 0,
+      "updated_at": "2026-07-21T01:05:19Z",
       "topics": []
+    },
+    "lodesong": {
+      "name": "lodesong",
+      "full_name": "FindMalek/lodesong",
+      "html_url": "https://github.com/FindMalek/lodesong",
+      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-25T09:56:52Z",
+      "topics": [
+        "bun",
+        "music-player",
+        "navidrome",
+        "react",
+        "self-hosted",
+        "subsonic"
+      ]
     },
     "website": {
       "name": "website",
@@ -39,16 +57,23 @@
       "updated_at": "2026-11-09T09:32:20Z",
       "topics": []
     },
-    "zero-locker": {
-      "name": "zero-locker",
-      "full_name": "FindMalek/zero-locker",
-      "html_url": "https://github.com/FindMalek/zero-locker",
-      "description": "Secure password management made simple.",
+    "FindMalek/guesswork": {
+      "name": "guesswork",
+      "full_name": "FindMalek/guesswork",
+      "html_url": "https://github.com/FindMalek/guesswork",
+      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
       "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 0,
-      "updated_at": "2026-07-21T01:05:19Z",
-      "topics": []
+      "stargazers_count": 4,
+      "forks_count": 1,
+      "updated_at": "2026-11-25T09:51:05Z",
+      "topics": [
+        "ai",
+        "autocomplete",
+        "cli",
+        "terminal",
+        "typescript",
+        "zsh"
+      ]
     },
     "lyterion": {
       "name": "lyterion",
@@ -95,41 +120,16 @@
       "updated_at": "2026-02-28T13:35:20Z",
       "topics": []
     },
-    "lodesong": {
-      "name": "lodesong",
-      "full_name": "FindMalek/lodesong",
-      "html_url": "https://github.com/FindMalek/lodesong",
-      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
-      "language": "TypeScript",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-11-25T09:56:52Z",
-      "topics": [
-        "bun",
-        "music-player",
-        "navidrome",
-        "react",
-        "self-hosted",
-        "subsonic"
-      ]
-    },
-    "FindMalek/guesswork": {
-      "name": "guesswork",
-      "full_name": "FindMalek/guesswork",
-      "html_url": "https://github.com/FindMalek/guesswork",
-      "description": "Fish-style zsh history autosuggestions, ranked by an AI model instead of prefix matching",
-      "language": "TypeScript",
-      "stargazers_count": 4,
-      "forks_count": 1,
-      "updated_at": "2026-11-25T09:51:05Z",
-      "topics": [
-        "ai",
-        "autocomplete",
-        "cli",
-        "terminal",
-        "typescript",
-        "zsh"
-      ]
+    "sonaraem": {
+      "name": "sonaraem",
+      "full_name": "FindMalek/sonaraem",
+      "html_url": "https://github.com/FindMalek/sonaraem",
+      "description": "Retired, no longer maintained. Synced a Spotify library, classified every track with an LLM and built mood playlists. I moved on to lodesong.",
+      "language": "MDX",
+      "stargazers_count": 3,
+      "forks_count": 7,
+      "updated_at": "2026-12-16T07:33:02Z",
+      "topics": []
     }
   },
   "rank": {
@@ -139,27 +139,20 @@
     "total": 215
   },
   "streak": {
-    "total": 7825,
+    "total": 7918,
     "current": {
-      "length": 112,
+      "length": 113,
       "start": "2026-08-30",
-      "end": "2026-12-19"
+      "end": "2026-12-20"
     },
     "longest": {
-      "length": 112,
+      "length": 113,
       "start": "2026-08-30",
-      "end": "2026-12-19"
+      "end": "2026-12-20"
     },
-    "from": "2025-12-14",
-    "to": "2026-12-19",
+    "from": "2025-12-21",
+    "to": "2026-12-20",
     "levels": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
       0,
       1,
       1,
@@ -523,14 +516,15 @@
       1,
       1,
       1,
+      1,
       1
     ]
   },
   "stats": {
     "stars": 79,
-    "commits": 4309,
-    "pulls": 1863,
-    "issues": 2391,
+    "commits": 4375,
+    "pulls": 1907,
+    "issues": 2408,
     "languages": [
       {
         "name": "TypeScript",
