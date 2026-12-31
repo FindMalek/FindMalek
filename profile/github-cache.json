@@ -6,6 +6,17 @@
     "following": 134
   },
   "repos": {
+    "FindMalek/dukkani": {
+      "name": "dukkani",
+      "full_name": "FindMalek/dukkani",
+      "html_url": "https://github.com/FindMalek/dukkani",
+      "description": "Create your online shop in minutes — no code, no stress.",
+      "language": "TypeScript",
+      "stargazers_count": 10,
+      "forks_count": 4,
+      "updated_at": "2026-10-31T16:42:32Z",
+      "topics": []
+    },
     "website": {
       "name": "website",
       "full_name": "FindMalek/website",
@@ -28,6 +39,17 @@
       "updated_at": "2026-07-21T01:05:19Z",
       "topics": []
     },
+    "muslim-fasting": {
+      "name": "muslim-fasting",
+      "full_name": "FindMalek/muslim-fasting",
+      "html_url": "https://github.com/FindMalek/muslim-fasting",
+      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 1,
+      "updated_at": "2026-02-28T13:35:20Z",
+      "topics": []
+    },
     "FindMalek/guesswork": {
       "name": "guesswork",
       "full_name": "FindMalek/guesswork",
@@ -46,6 +68,17 @@
         "zsh"
       ]
     },
+    "sonaraem": {
+      "name": "sonaraem",
+      "full_name": "FindMalek/sonaraem",
+      "html_url": "https://github.com/FindMalek/sonaraem",
+      "description": "Retired, no longer maintained. Synced a Spotify library, classified every track with an LLM and built mood playlists. I moved on to lodesong.",
+      "language": "MDX",
+      "stargazers_count": 3,
+      "forks_count": 7,
+      "updated_at": "2026-12-16T07:33:02Z",
+      "topics": []
+    },
     "lyterion": {
       "name": "lyterion",
       "full_name": "FindMalek/lyterion",
@@ -57,16 +90,23 @@
       "updated_at": "2026-11-04T06:51:11Z",
       "topics": []
     },
-    "FindMalek/dukkani": {
-      "name": "dukkani",
-      "full_name": "FindMalek/dukkani",
-      "html_url": "https://github.com/FindMalek/dukkani",
-      "description": "Create your online shop in minutes — no code, no stress.",
+    "lodesong": {
+      "name": "lodesong",
+      "full_name": "FindMalek/lodesong",
+      "html_url": "https://github.com/FindMalek/lodesong",
+      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
       "language": "TypeScript",
-      "stargazers_count": 10,
-      "forks_count": 4,
-      "updated_at": "2026-10-31T16:42:32Z",
-      "topics": []
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-25T09:56:52Z",
+      "topics": [
+        "bun",
+        "music-player",
+        "navidrome",
+        "react",
+        "self-hosted",
+        "subsonic"
+      ]
     },
     "Syncify": {
       "name": "Syncify",
@@ -90,46 +130,6 @@
         "spotify",
         "track"
       ]
-    },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
-      "topics": []
-    },
-    "sonaraem": {
-      "name": "sonaraem",
-      "full_name": "FindMalek/sonaraem",
-      "html_url": "https://github.com/FindMalek/sonaraem",
-      "description": "Retired, no longer maintained. Synced a Spotify library, classified every track with an LLM and built mood playlists. I moved on to lodesong.",
-      "language": "MDX",
-      "stargazers_count": 3,
-      "forks_count": 7,
-      "updated_at": "2026-12-16T07:33:02Z",
-      "topics": []
-    },
-    "lodesong": {
-      "name": "lodesong",
-      "full_name": "FindMalek/lodesong",
-      "html_url": "https://github.com/FindMalek/lodesong",
-      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
-      "language": "TypeScript",
-      "stargazers_count": 1,
-      "forks_count": 0,
-      "updated_at": "2026-11-25T09:56:52Z",
-      "topics": [
-        "bun",
-        "music-player",
-        "navidrome",
-        "react",
-        "self-hosted",
-        "subsonic"
-      ]
     }
   },
   "rank": {
@@ -139,7 +139,7 @@
     "total": 215
   },
   "streak": {
-    "total": 8241,
+    "total": 8256,
     "current": {
       "length": 123,
       "start": "2026-08-30",
@@ -151,7 +151,7 @@
       "end": "2026-12-30"
     },
     "from": "2025-12-28",
-    "to": "2026-12-30",
+    "to": "2026-12-31",
     "levels": [
       1,
       1,
@@ -520,13 +520,14 @@
       1,
       1,
       1,
-      1
+      1,
+      0
     ]
   },
   "stats": {
     "stars": 79,
-    "commits": 4418,
-    "pulls": 1962,
+    "commits": 4419,
+    "pulls": 1965,
     "issues": 2455,
     "languages": [
       {
