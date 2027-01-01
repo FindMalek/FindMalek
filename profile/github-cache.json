@@ -17,37 +17,15 @@
       "updated_at": "2026-10-31T16:42:32Z",
       "topics": []
     },
-    "website": {
-      "name": "website",
-      "full_name": "FindMalek/website",
-      "html_url": "https://github.com/FindMalek/website",
-      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
-      "language": "TypeScript",
-      "stargazers_count": 5,
-      "forks_count": 0,
-      "updated_at": "2026-12-30T06:31:46Z",
-      "topics": []
-    },
-    "zero-locker": {
-      "name": "zero-locker",
-      "full_name": "FindMalek/zero-locker",
-      "html_url": "https://github.com/FindMalek/zero-locker",
-      "description": "Secure password management made simple.",
-      "language": "TypeScript",
+    "sonaraem": {
+      "name": "sonaraem",
+      "full_name": "FindMalek/sonaraem",
+      "html_url": "https://github.com/FindMalek/sonaraem",
+      "description": "Retired, no longer maintained. Synced a Spotify library, classified every track with an LLM and built mood playlists. I moved on to lodesong.",
+      "language": "MDX",
       "stargazers_count": 3,
-      "forks_count": 0,
-      "updated_at": "2026-07-21T01:05:19Z",
-      "topics": []
-    },
-    "muslim-fasting": {
-      "name": "muslim-fasting",
-      "full_name": "FindMalek/muslim-fasting",
-      "html_url": "https://github.com/FindMalek/muslim-fasting",
-      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
-      "language": "TypeScript",
-      "stargazers_count": 3,
-      "forks_count": 1,
-      "updated_at": "2026-02-28T13:35:20Z",
+      "forks_count": 7,
+      "updated_at": "2026-12-16T07:33:02Z",
       "topics": []
     },
     "FindMalek/guesswork": {
@@ -68,17 +46,6 @@
         "zsh"
       ]
     },
-    "sonaraem": {
-      "name": "sonaraem",
-      "full_name": "FindMalek/sonaraem",
-      "html_url": "https://github.com/FindMalek/sonaraem",
-      "description": "Retired, no longer maintained. Synced a Spotify library, classified every track with an LLM and built mood playlists. I moved on to lodesong.",
-      "language": "MDX",
-      "stargazers_count": 3,
-      "forks_count": 7,
-      "updated_at": "2026-12-16T07:33:02Z",
-      "topics": []
-    },
     "lyterion": {
       "name": "lyterion",
       "full_name": "FindMalek/lyterion",
@@ -90,23 +57,16 @@
       "updated_at": "2026-11-04T06:51:11Z",
       "topics": []
     },
-    "lodesong": {
-      "name": "lodesong",
-      "full_name": "FindMalek/lodesong",
-      "html_url": "https://github.com/FindMalek/lodesong",
-      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
+    "zero-locker": {
+      "name": "zero-locker",
+      "full_name": "FindMalek/zero-locker",
+      "html_url": "https://github.com/FindMalek/zero-locker",
+      "description": "Secure password management made simple.",
       "language": "TypeScript",
-      "stargazers_count": 1,
+      "stargazers_count": 3,
       "forks_count": 0,
-      "updated_at": "2026-11-25T09:56:52Z",
-      "topics": [
-        "bun",
-        "music-player",
-        "navidrome",
-        "react",
-        "self-hosted",
-        "subsonic"
-      ]
+      "updated_at": "2026-07-21T01:05:19Z",
+      "topics": []
     },
     "Syncify": {
       "name": "Syncify",
@@ -130,6 +90,46 @@
         "spotify",
         "track"
       ]
+    },
+    "lodesong": {
+      "name": "lodesong",
+      "full_name": "FindMalek/lodesong",
+      "html_url": "https://github.com/FindMalek/lodesong",
+      "description": "lodesong: a monochrome web music player for navidrome / subsonic",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-11-25T09:56:52Z",
+      "topics": [
+        "bun",
+        "music-player",
+        "navidrome",
+        "react",
+        "self-hosted",
+        "subsonic"
+      ]
+    },
+    "website": {
+      "name": "website",
+      "full_name": "FindMalek/website",
+      "html_url": "https://github.com/FindMalek/website",
+      "description": " Personal portfolio website, build with NextJs, TypeScript & TailwindCSS",
+      "language": "TypeScript",
+      "stargazers_count": 5,
+      "forks_count": 0,
+      "updated_at": "2026-12-30T06:31:46Z",
+      "topics": []
+    },
+    "muslim-fasting": {
+      "name": "muslim-fasting",
+      "full_name": "FindMalek/muslim-fasting",
+      "html_url": "https://github.com/FindMalek/muslim-fasting",
+      "description": "Comprehensive Guide to Islamic Fasting Practices and Traditions",
+      "language": "TypeScript",
+      "stargazers_count": 3,
+      "forks_count": 1,
+      "updated_at": "2026-02-28T13:35:20Z",
+      "topics": []
     }
   },
   "rank": {
@@ -139,19 +139,19 @@
     "total": 215
   },
   "streak": {
-    "total": 8256,
+    "total": 8258,
     "current": {
-      "length": 123,
+      "length": 124,
       "start": "2026-08-30",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     "longest": {
-      "length": 123,
+      "length": 124,
       "start": "2026-08-30",
-      "end": "2026-12-30"
+      "end": "2026-12-31"
     },
     "from": "2025-12-28",
-    "to": "2026-12-31",
+    "to": "2027-01-01",
     "levels": [
       1,
       1,
@@ -511,6 +511,7 @@
       1,
       1,
       2,
+      1,
       1,
       1,
       1,
